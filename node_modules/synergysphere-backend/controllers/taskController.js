@@ -1,45 +1,73 @@
-const Project = require('../models/Project.js');
 const Task = require('../models/task.js');
 const ActivityLog = require('../models/activityLog.js');
 
-exports.createProject = async (req, res) => {
-  const { name, tags, manager_id, deadline, image, description } = req.body;
+// Create a new task
+exports.createTask = async (req, res) => {
+  const { title, description, status, assignee_id, project_id, due_date, priority } = req.body;
   try {
-    const project = await Project.create({ name, tags, manager_id, deadline, image, description });
+    const task = await Task.create({ title, description, status, assignee_id, project_id, due_date, priority });
 
     // Log activity
     await ActivityLog.create({
-      action_type: 'project_create',
-      entity_type: 'project',
-      entity_id: project.id,
-      description: `Project ${project.name} created`,
-      user_id: manager_id,
-      project_id: project.id
+      action_type: 'task_create',
+      entity_type: 'task',
+      entity_id: task.id,
+      description: `Task ${task.title} created`,
+      user_id: assignee_id,
+      project_id: project_id
     });
 
-    res.json(project);
+    res.status(201).json(task);
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
 };
 
-exports.getProjectById = async (req, res) => {
+// Get all tasks for a specific project
+exports.getTasksByProject = async (req, res) => {
+  const { projectId } = req.params;
+  try {
+    const tasks = await Task.getByProject(projectId);
+    res.json(tasks);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+};
+
+// Get task details by ID
+exports.getTaskById = async (req, res) => {
   const { id } = req.params;
   try {
-    const project = await Project.findById(id);
-    const members = await Project.getMembers(id);
-    res.json({ ...project, members });
+    const task = await Task.findById(id);
+    res.json(task);
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
 };
 
-exports.getProjectsByUser = async (req, res) => {
-  const { userId } = req.params;
+// Update a task
+exports.updateTask = async (req, res) => {
+  const { id } = req.params;
+  const { title, description, status, assignee_id, due_date, priority } = req.body;
   try {
-    const projects = await Project.getByUser(userId);
-    res.json(projects);
+    const updatedTask = await Task.update(id, { title, description, status, assignee_id, due_date, priority });
+    if (!updatedTask) {
+      return res.status(404).json({ error: "Task not found" });
+    }
+    res.json(updatedTask);
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
 };
+
+// Delete a task
+exports.deleteTask = async (req, res) => {
+  const { id } = req.params;
+  try {
+    const deleted = await Task.delete(id);
+    if (!deleted) {
+      return res.status(404).json({ error: "Task not found" });
+    }
+    res.json({ message: "Task deleted successfully" });
+  } catch (err) {
+    res.status(500).json({ error: err.message

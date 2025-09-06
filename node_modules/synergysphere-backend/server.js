@@ -1,5 +1,6 @@
-import app from './app.js';
-import dotenv from 'dotenv';
+// server.js
+const dotenv = require("dotenv");
+const app = require("./app.js");
 
 dotenv.config();
 

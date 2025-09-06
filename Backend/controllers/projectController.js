@@ -43,3 +43,66 @@ exports.getProjectsByUser = async (req, res) => {
     res.status(500).json({ error: err.message });
   }
 };
+
+
+exports.updateProject = async (req, res) => {
+  const { id } = req.params;
+  const { name, tags, manager_id, deadline, image, description, priority } = req.body;
+  try {
+    // Update the project in the database
+    const result = await Project.update(id, { name, tags, manager_id, deadline, image, description, priority });
+    if (!result) {
+      return res.status(404).json({ error: "Project not found" });
+    }
+    res.json(result);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+};
+
+
+
+exports.deleteProject = async (req, res) => {
+  const { id } = req.params;
+  try {
+    const result = await Project.delete(id);
+    if (!result) {
+      return res.status(404).json({ error: "Project not found" });
+    }
+    res.json({ message: "Project deleted successfully" });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+};
+
+exports.addProjectMember = async (req, res) => {
+  const { id } = req.params;
+  const { userId } = req.body;
+  try {
+    await Project.addMember(id, userId);
+    res.status(200).json({ message: "Member added successfully" });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+};
+
+exports.removeProjectMember = async (req, res) => {
+  const { id } = req.params;
+  const { userId } = req.body;
+  try {
+    await Project.removeMember(id, userId);
+    res.status(200).json({ message: "Member removed successfully" });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+};
+
+exports.getProjectMembers = async (req, res) => {
+  const { id } = req.params;
+  try {
+    const members = await Project.getMembers(id);
+    res.json(members);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+};
