@@ -1,18 +1,9 @@
 // src/models/Project.js
-import { query } from "../config/db.js";
+const { query } = require("../config/db.js");
 
-export default class Project {
+class Project {
   /**
    * Create a new project
-   * @param {Object} projectData
-   * @param {string} projectData.name
-   * @param {string} projectData.tags
-   * @param {number} projectData.manager_id - user who manages the project
-   * @param {string} projectData.deadline - project deadline (YYYY-MM-DD)
-   * @param {string} projectData.priority - one of ['low', 'medium', 'high']
-   * @param {string} projectData.image - image URL or path
-   * @param {string} projectData.description
-   * @returns {Object} created project row
    */
   static async create({ name, tags, manager_id, deadline, priority, image, description }) {
     const result = await query(
@@ -27,8 +18,6 @@ export default class Project {
 
   /**
    * Get all projects a user is part of
-   * @param {number} userId
-   * @returns {Array} list of projects
    */
   static async getByUser(userId) {
     const result = await query(
@@ -44,8 +33,6 @@ export default class Project {
 
   /**
    * Get project by ID
-   * @param {number} id
-   * @returns {Object|null} project row
    */
   static async findById(id) {
     const result = await query(
@@ -58,10 +45,6 @@ export default class Project {
 
   /**
    * Add a user to project members
-   * @param {number} projectId
-   * @param {number} userId
-   * @param {string} role - role in the project
-   * @returns {Object} added member row
    */
   static async addMember(projectId, userId, role) {
     const result = await query(
@@ -75,8 +58,6 @@ export default class Project {
 
   /**
    * Get all members of a project
-   * @param {number} projectId
-   * @returns {Array} list of members
    */
   static async getMembers(projectId) {
     const result = await query(
@@ -89,3 +70,5 @@ export default class Project {
     return result.rows;
   }
 }
+
+module.exports = Project;

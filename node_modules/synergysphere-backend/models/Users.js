@@ -1,15 +1,9 @@
 // src/models/User.js
-import { query } from "../config/db.js";
+const { query } = require("../config/db.js");
 
-export default class User {
+class User {
   /**
    * Create a new user
-   * @param {Object} userData
-   * @param {string} userData.first_name
-   * @param {string} userData.last_name
-   * @param {string} userData.email
-   * @param {string} userData.password (hashed password)
-   * @returns {Object} created user row
    */
   static async create({ first_name, last_name, email, password }) {
     const result = await query(
@@ -23,8 +17,6 @@ export default class User {
 
   /**
    * Find user by email
-   * @param {string} email
-   * @returns {Object|null} user row
    */
   static async findByEmail(email) {
     const result = await query(
@@ -37,8 +29,6 @@ export default class User {
 
   /**
    * Find user by ID
-   * @param {number} id
-   * @returns {Object|null} user row
    */
   static async findById(id) {
     const result = await query(
@@ -50,8 +40,7 @@ export default class User {
   }
 
   /**
-   * Get all users (for admin or testing)
-   * @returns {Array} list of users
+   * Get all users
    */
   static async getAll() {
     const result = await query(
@@ -61,3 +50,5 @@ export default class User {
     return result.rows;
   }
 }
+
+module.exports = User;

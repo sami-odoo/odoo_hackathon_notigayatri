@@ -1,10 +1,8 @@
 // src/config/db.js
-import pkg from "pg";
-import dotenv from "dotenv";
+const { Pool } = require("pg");
+const dotenv = require("dotenv");
 
 dotenv.config();
-
-const { Pool } = pkg;
 
 // Create a connection pool
 const pool = new Pool({
@@ -14,10 +12,10 @@ const pool = new Pool({
   password: process.env.DB_PASSWORD,  // password
   database: process.env.DB_NAME,  // database name
   ssl: process.env.NODE_ENV === "production" ? { rejectUnauthorized: false } : false, // Use SSL in production if needed
-}); 
+});
 
 // Utility function for querying
-export const query = async (text, params) => {
+const query = async (text, params) => {
   const start = Date.now();
   const res = await pool.query(text, params);
   const duration = Date.now() - start;
@@ -25,4 +23,7 @@ export const query = async (text, params) => {
   return res;
 };
 
-export default pool;
+module.exports = {
+  query,
+  pool,
+};

@@ -1,4 +1,4 @@
-const Project = require('../models/Project.js');
+const Project = require('../models/Projects.js');
 const Task = require('../models/task.js');
 const ActivityLog = require('../models/activityLogModel.js');
 
