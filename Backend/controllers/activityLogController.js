@@ -1,4 +1,4 @@
-const ActivityLog = require('../models/activityLogModel.js');
+const ActivityLog = require('../models/activityLog.js');
 
 exports.getLogsByUser = async (req, res) => {
   const { userId } = req.params;

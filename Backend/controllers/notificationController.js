@@ -1,4 +1,4 @@
-const Notification = require('../models/notificationModel.js');
+const Notification = require('../models/notifications.js');
 
 exports.getNotifications = async (req, res) => {
   const { userId } = req.params;

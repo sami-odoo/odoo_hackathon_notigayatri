@@ -1,4 +1,4 @@
-const UserSettings = require('../models/userSettings.js');
+const UserSettings = require('../models/user_settings.js');
 
 exports.getUserSettings = async (req, res) => {
   const { userId } = req.params;

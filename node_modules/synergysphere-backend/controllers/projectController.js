@@ -1,6 +1,6 @@
 const Project = require('../models/Projects.js');
 const Task = require('../models/task.js');
-const ActivityLog = require('../models/activityLogModel.js');
+const ActivityLog = require('../models/activityLog.js');
 
 exports.createProject = async (req, res) => {
   const { name, tags, manager_id, deadline, image, description } = req.body;

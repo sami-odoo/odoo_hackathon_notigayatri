@@ -1,5 +1,5 @@
 const Chat = require('../models/ChatModel.js');
-const ActivityLog = require('../models/activityLogModel.js');
+const ActivityLog = require('../models/activityLog.js');
 const path = require('path');
 const fs = require('fs');
 
