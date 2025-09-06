@@ -3,8 +3,9 @@ const router = express.Router();
 const notificationController = require('../controllers/notificationController.js');
 
 // Get all notifications for a user
-router.get('/user/:userId', notificationController.getNotificationsByUser);
-
+router.get('/', (req, res) => {
+  res.json({ message: "Notifications route working!" });
+});
 // Mark a notification as read
 router.put('/:id/read', notificationController.markAsRead);
 

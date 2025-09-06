@@ -27,8 +27,7 @@ const userRoutes = require('./routes/userRoutes.js');
 const projectRoutes = require('./routes/projectRoutes.js');
 const taskRoutes = require('./routes/taskRoutes.js');
 const chatRoutes = require('./routes/chatRoutes.js');
-const notificationRoutes = require('./routes/notificationRoutes.js');
-const settingsRoutes = require('./routes/settingsRoutes.js');
+const notificationRoutes = require('./routes/notificationsRoutes.js');
 
 app.use('/auth', authRoutes);
 app.use('/users', userRoutes);
@@ -36,7 +35,6 @@ app.use('/projects', projectRoutes);
 app.use('/tasks', taskRoutes);
 app.use('/chats', chatRoutes);
 app.use('/notifications', notificationRoutes);
-app.use('/settings', settingsRoutes);
 
 // Health check
 app.get('/', (req, res) => {

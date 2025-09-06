@@ -29,3 +29,7 @@ exports.archiveNotification = async (req, res) => {
     res.status(500).json({ error: err.message });
   }
 };
+
+exports.markAsArchived = (req, res) => {
+  res.json({ message: "Notification marked as archived (placeholder)" });
+};
